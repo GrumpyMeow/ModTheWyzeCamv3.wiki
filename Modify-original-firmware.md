@@ -74,8 +74,8 @@ Add padding to firmware.bin file to 9822336 bytes file size:
 ```
 DECIMAL       HEXADECIMAL     DESCRIPTION
 --------------------------------------------------------------------------------
-0             0x0             uImage header, header size: 64 bytes, header CRC: 0x267C312D, created: 2022-01-02 22:05:34, image size: 9822208 bytes, Data Address: 0x0, Entry Point: 0x0, data CRC: 0xBC3FD2E6, OS: Linux, CPU: MIPS, image type: Firmware Image, compression type: none, image name: "jz_fw"
-64            0x40            uImage header, header size: 64 bytes, header CRC: 0x1F9039FC, created: 2022-01-02 22:05:03, image size: 1897073 bytes, Data Address: 0x80010000, Entry Point: 0x803DEE20, data CRC: 0xCFD1620A, OS: Linux, CPU: MIPS, image type: OS Kernel Image, compression type: lzma, image name: "Linux-3.10.14_isvpswan1.0_"
+0             0x0             uImage header, header size: 64 bytes, header CRC: 0x63261A83, created: 2022-01-02 22:09:59, image size: 9822208 bytes, Data Address: 0x0, Entry Point: 0x0, data CRC: 0x80DC124E, OS: Linux, CPU: MIPS, image type: Firmware Image, compression type: none, image name: "jz_fw"
+64            0x40            uImage header, header size: 64 bytes, header CRC: 0x1EA8FA3D, created: 2022-01-02 22:09:18, image size: 1897073 bytes, Data Address: 0x80010000, Entry Point: 0x803DEE20, data CRC: 0xCFD1620A, OS: Linux, CPU: MIPS, image type: OS Kernel Image, compression type: lzma, image name: "Linux-3.10.14__isvp_swan_1.0__"
 128           0x80            LZMA compressed data, properties: 0x5D, dictionary size: 8388608 bytes, uncompressed size: -1 bytes
 2031680       0x1F0040        Squashfs filesystem, little endian, version 4.0, compression:xz, size: 3853812 bytes, 384 inodes, blocksize: 131072 bytes, created: 2021-11-18 08:13:03
 6029376       0x5C0040        Squashfs filesystem, little endian, version 4.0, compression:xz, size: 3790198 bytes, 193 inodes, blocksize: 131072 bytes, created: 2021-11-18 08:13:04
