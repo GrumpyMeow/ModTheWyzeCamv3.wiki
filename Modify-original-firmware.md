@@ -17,10 +17,11 @@ DECIMAL       HEXADECIMAL     DESCRIPTION
 6029376       0x5C0040        Squashfs filesystem, little endian, version 4.0, compression:xz, size: 3790198 bytes, 193 inodes, blocksize: 131072 bytes, created: 2021-11-18 08:13:04
 ```
 * This firmware file is using the uImage-format which is used by u-boot
-* At file position 0 an uImage header is found for a "Firmware Image". This header defines an image with a size of 9.822.208bytes. This image size is equal to filesize of demo_wvc3.bin minus the size of two uImage headers (2x64=128 bytes) (9822336-9822208=128).
+* At file position 0 an uImage header is found for a "Firmware Image". This header defines an image with a size of 9.822.208 bytes. This image size is equal to filesize of demo_wcv3.bin minus the size of two uImage headers (2x64=128 bytes) (9822336-9822208=128).
 * At file position 64 an uImage header is found for a "OS Kernel Image". This header defines the image with a size of 1.897.077bytes. The content for this uImage start at file position 128.
 * At file position 2031680 a Squashfs file system is found.
 * At file position 6029376 another Squashfs file system is found.
+* The first squashfs starts at position 2031680, while the kernel-image is of size 1897077 starting from position 128. Thus the kernel image  is from position 128 to 1897205 (128+1897077=1897205). Thus the data from position 1897205 to 2031680 is padding (134475 bytes).
 
 # Part 2: Extracting contents of an original firmware
 1. Run: `binwalk --extract demo_wcv3.bin`
