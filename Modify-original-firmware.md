@@ -1,6 +1,6 @@
 This page will describe how modifications to an original firmware can be made.
 
-# Part 1: Dissecting an original firmware
+# Part 1: Analyzing an original firmware
 1. Download an firmware from Wyze.com for the Wyze Cam v3 from [https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware](https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware). At the time of writing the latest firmware is [v4.36.8.15](https://download.wyzecam.com/firmware/v3/demo_wcv3_4.36.8.15.zip)
 1. Extract the .zip file to attain the firmware binary file "demo_wcv3.bin" with a filesize of 9.822.336 bytes.
 1. Use an (Debian/Ubuntu) Linux environment and install the Firmware analysis tool [binwalk](https://github.com/ReFirmLabs/binwalk) via: `apt install binwalk`. I personally use Proxmox and create an LXC Containers for these kinds of experiments.
@@ -22,4 +22,22 @@ DECIMAL       HEXADECIMAL     DESCRIPTION
 * At file position 2031680 a Squashfs file system is found.
 * At file position 6029376 another Squashfs file system is found.
 
-
+# Part 2: Extracting contents of an original firmware
+1. Run: `binwalk --extract demo_wcv3.bin`
+1. View extracted files: `cd _demo_wcv3.bin.extracted` and `ls -lai`
+This will result in:
+```
+total 22784
+438271 drwxr-xr-x  4 root root    4096 Jan  2 12:39 .
+438270 drwxr-xr-x  3 root root    4096 Jan  2 12:39 ..
+438274 -rw-r--r--  1 root root 3853812 Jan  2 12:39 1F0040.squashfs
+441714 -rw-r--r--  1 root root 3790198 Jan  2 12:39 5C0040.squashfs
+438273 -rw-r--r--  1 root root 5841080 Jan  2 12:39 80
+438272 -rw-r--r--  1 root root 9822208 Jan  2 12:39 80.7z
+438276 drwxr-xr-x 22 1000 1000    4096 Nov 18 08:13 squashfs-root
+441715 drwxr-xr-x  9 1000 1000    4096 Nov 18 08:13 squashfs-root-0
+```
+* The file `80.7z` is the raw uImage firmware content. When running `binwalk 80.7z` it will show that this file contains the LZMA-compressed-kernel and  also the two squashfs filesystems. This file is extracted into `80`, `1F0040.squashfs` and `5C0040.squashfs`
+* The file `80` is the uncompressed-kernel-image
+* The file `1F0040.squashfs` is a squashfs filesystem image and it's contents is automatically extracted by binwalk into folder `squashfs-root`
+* The file `5C0040.squashfs` is a squashfs filesystem image and it's contents is automatically extracted by binwalk into folder `squashfs-root-0`
