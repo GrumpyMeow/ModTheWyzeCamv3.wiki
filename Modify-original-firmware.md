@@ -49,7 +49,7 @@ This command will compress the kernel-file (80) and save it as an lzma compresse
 `lzma --keep --compress 80`
 
 This command will create a kernel uImage file:
-`mkimage -A mips -O linux -T kernel -C LZMA -a 0x80010000 -e 0x803DEE20 -n 'Linux-3.10.14__isvp_swan_1.0__' -d 80.lzma kernel.image`
+`mkimage -A mips -O linux -T kernel -C LZMA -a 0x80010000 -e 0x80416900 -n 'Linux-3.10.14__isvp_swan_1.0__' -d 80.lzma kernel.image`
 
 Add padding to kernel uImage file to 0x1F0000:
 `dd if=/dev/null of=kernel.image bs=1 count=1 seek=2031616`
