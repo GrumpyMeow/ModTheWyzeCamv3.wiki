@@ -86,3 +86,17 @@ D2 D9 D4 C4 E5 8C C2 F7 - 50 81 29 AA F3 BD C4 D1 - F4 5E 49 08 6B 29 F5 A6 - AB
 
 Another firmware last 64 bytes:
 E3 57 2C F2 33 84 07 BF - 11 3A 6D DF BE 4B CF A5 - 91 D2 66 32 D7 5B BE F9 - 35 5E A1 3C 59 32 CE D1 - 26 E4 59 CF 96 12 95 A1 - F5 03 CD 9B E4 C9 E7 1C - A2 35 83 CE 39 E5 7C A8 - E0 31 62 98 90 74 8E 0D
+
+```
+dd if=demo_wcv3.bin of=00.raw bs=1 skip=0 count=64		< firmware header
+dd if=demo_wcv3.bin of=01.raw bs=1 skip=64 count=64		< kernel image header
+dd if=demo_wcv3.bin of=02.raw bs=1 skip=128 count=1897077	< kernel image
+dd if=demo_wcv3.bin of=03.raw bs=1 skip=1897205 count=134475	< zero padding 
+dd if=demo_wcv3.bin of=04.raw bs=1 skip=2031680 count=3853812	< squashfs
+dd if=demo_wcv3.bin of=05.raw bs=1 skip=5885492 count=143884	< zero padding
+dd if=demo_wcv3.bin of=06.raw bs=1 skip=6029376 count=3790198	< squashfs
+dd if=demo_wcv3.bin of=07.raw bs=1 skip=9819574 count=2762	< padding
+
+
+D2 D9 D4 C4 E5 8C C2 F7 - 50 81 29 AA F3 BD C4 D1 - F4 5E 49 08 6B 29 F5 A6 - AB 08 F7 BC 41 C0 B6 A4 - 97 8B 14 88 0E A4 26 F5 - E7 8F 4F 3A F4 9B 1B 6E - 11 03 17 82 46 34 D2 7F - BF 1D 16 D1 13 CD A5 03
+```
