@@ -41,3 +41,6 @@ total 22784
 * The file `80` is the uncompressed-kernel-image
 * The file `1F0040.squashfs` is a squashfs filesystem image and it's contents is automatically extracted by binwalk into folder `squashfs-root`
 * The file `5C0040.squashfs` is a squashfs filesystem image and it's contents is automatically extracted by binwalk into folder `squashfs-root-0`
+
+`mkimage -A mips -O linux -T Firmware -C none -a 0 -e 0 -n "jz_fw" -d 80.7z firmware.bin`
+This will generate a bin file with a size of 9.822.272, while the original firmware file has a size of 9.822.208bytes. A uImage header is missing.
