@@ -57,8 +57,8 @@ Add padding to kernel uImage file to 0x1F0000:
 Add padding to 1F0040.squashfs file to 3997696 bytes file size:
 `dd if=/dev/null of=1F0040.squashfs bs=1 count=1 seek=3997696`
 
-Add padding to 5C0040.squashfs file to 3792768 bytes file size:
-`dd if=/dev/null of=5C0040.squashfs bs=1 count=1 seek=3792768`
+Add padding to 5C0040.squashfs file to 3792896 bytes file size:
+`dd if=/dev/null of=5C0040.squashfs bs=1 count=1 seek=3792896`
 
 Concatenate the kernel-image and squashfs parts into one file `firmware.raw`:
 `cat kernel.image 1F0040.squashfs 5C0040.squashfs > firmware.raw`
@@ -66,12 +66,16 @@ Concatenate the kernel-image and squashfs parts into one file `firmware.raw`:
 Make a firmware-image of the file `firmware.raw` and save it as `firmware.bin`:
 `mkimage -A mips -O linux -T Firmware -C none -a 0 -e 0 -n "jz_fw" -d firmware.raw firmware.bin`
 
+Add padding to firmware.bin file to 9822336 bytes file size:
+`dd if=/dev/null of=firmware.bin bs=1 count=1 seek=9822336`
+
+
 `binwalk firmware.bin` will result in:
 ```
 DECIMAL       HEXADECIMAL     DESCRIPTION
 --------------------------------------------------------------------------------
-0             0x0             uImage header, header size: 64 bytes, header CRC: 0x5C854681, created: 2022-01-02 21:53:32, image size: 9822080 bytes, Data Address: 0x0, Entry Point: 0x0, data CRC: 0x696A1CA1, OS: Linux, CPU: MIPS, image type: Firmware Image, compression type: none, image name: "jz_fw"
-64            0x40            uImage header, header size: 64 bytes, header CRC: 0xC0F0B315, created: 2022-01-02 21:52:56, image size: 1897073 bytes, Data Address: 0x80010000, Entry Point: 0x803DEE20, data CRC: 0xCFD1620A, OS: Linux, CPU: MIPS, image type: OS Kernel Image, compression type: lzma, image name: "Linux-3.10.14_isvpswan1.0_"
+0             0x0             uImage header, header size: 64 bytes, header CRC: 0x267C312D, created: 2022-01-02 22:05:34, image size: 9822208 bytes, Data Address: 0x0, Entry Point: 0x0, data CRC: 0xBC3FD2E6, OS: Linux, CPU: MIPS, image type: Firmware Image, compression type: none, image name: "jz_fw"
+64            0x40            uImage header, header size: 64 bytes, header CRC: 0x1F9039FC, created: 2022-01-02 22:05:03, image size: 1897073 bytes, Data Address: 0x80010000, Entry Point: 0x803DEE20, data CRC: 0xCFD1620A, OS: Linux, CPU: MIPS, image type: OS Kernel Image, compression type: lzma, image name: "Linux-3.10.14_isvpswan1.0_"
 128           0x80            LZMA compressed data, properties: 0x5D, dictionary size: 8388608 bytes, uncompressed size: -1 bytes
 2031680       0x1F0040        Squashfs filesystem, little endian, version 4.0, compression:xz, size: 3853812 bytes, 384 inodes, blocksize: 131072 bytes, created: 2021-11-18 08:13:03
 6029376       0x5C0040        Squashfs filesystem, little endian, version 4.0, compression:xz, size: 3790198 bytes, 193 inodes, blocksize: 131072 bytes, created: 2021-11-18 08:13:04
