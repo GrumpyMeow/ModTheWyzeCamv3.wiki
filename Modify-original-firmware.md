@@ -100,3 +100,8 @@ dd if=demo_wcv3.bin of=07.raw bs=1 skip=9819574 count=2762	< padding
 
 D2 D9 D4 C4 E5 8C C2 F7 - 50 81 29 AA F3 BD C4 D1 - F4 5E 49 08 6B 29 F5 A6 - AB 08 F7 BC 41 C0 B6 A4 - 97 8B 14 88 0E A4 26 F5 - E7 8F 4F 3A F4 9B 1B 6E - 11 03 17 82 46 34 D2 7F - BF 1D 16 D1 13 CD A5 03
 ```
+```
+unsquashfs 06.raw 
+
+mksquashfs squashfs-root 06-2.raw -noappend -comp xz
+```
