@@ -96,6 +96,13 @@ dd if=demo_wcv3.bin of=04.raw bs=1 skip=2031680 count=3853812	< squashfs
 dd if=demo_wcv3.bin of=05.raw bs=1 skip=5885492 count=143884	< zero padding
 dd if=demo_wcv3.bin of=06.raw bs=1 skip=6029376 count=3790198	< squashfs
 dd if=demo_wcv3.bin of=07.raw bs=1 skip=9819574 count=2762	< padding
+dd if=demo_wcv3.bin of=08.raw bs=1 skip=9822272 count=64	< checksum or special code
+
+```
+dd if=/dev/null of=firmware.bin bs=1 count=1 seek=9822336
+cp demo_wcv3.bin firmware.bin
+dd if=06-2.raw of=firmware.bin conv=notrunc bs=1 seek=6029376 count=3792896
+```
 
 
 D2 D9 D4 C4 E5 8C C2 F7 - 50 81 29 AA F3 BD C4 D1 - F4 5E 49 08 6B 29 F5 A6 - AB 08 F7 BC 41 C0 B6 A4 - 97 8B 14 88 0E A4 26 F5 - E7 8F 4F 3A F4 9B 1B 6E - 11 03 17 82 46 34 D2 7F - BF 1D 16 D1 13 CD A5 03
