@@ -4,7 +4,7 @@ This page will describe how modifications to an original firmware can be made.
 1. Download an firmware from Wyze.com for the Wyze Cam v3 from [https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware](https://support.wyze.com/hc/en-us/articles/360024852172-Release-Notes-Firmware). At the time of writing the latest firmware is [v4.36.8.15](https://download.wyzecam.com/firmware/v3/demo_wcv3_4.36.8.15.zip)
 1. Extract the .zip file to attain the firmware binary file "demo_wcv3.bin" with a filesize of 9.822.336 bytes.
 1. Use an (Debian/Ubuntu) Linux environment and install the Firmware analysis tool [binwalk](https://github.com/ReFirmLabs/binwalk) via: `apt install binwalk`. I personally use Proxmox and create an LXC Containers for these kinds of experiments.
-1. Run: `binwalk demo_wvc3.bin`
+1. Run: `binwalk demo_wcv3.bin`
 
 This will result in:
 ```
