@@ -361,4 +361,32 @@ Tue Jun 22 06:48:13 UTC 2021
 [FC] In [user] mode!                                                                                                                                                                                         
 kernel.core_pattern = |/system/bin/ucoredmp_collector.sh --pid %p --signal %s --name %e --time %t --output-dir /media/mmc/cores                                                                              
 kernel.core_pipe_limit = 1                                                                                                                                                                                   
+
+[    4.588852] name : i2c0 nr : 0
+[    4.675606] i2c i2c-0: i2c_jz_irq 441, I2C transfer error, ABORT interrupt
+[    4.682709] i2c i2c-0: --I2C txabrt:
+[    4.686536] i2c i2c-0: --I2C TXABRT[0]=I2C_TXABRT_ABRT_7B_ADDR_NOACK
+[    4.693104] error: sensor_read,285 ret = -5
+[    4.697467]  sensor_read: addr=0x3107 value = 0x0
+[    4.702336] err sensor read addr = 0x3107, value = 0x0
+[    4.795937]  sensor_read: addr=0xf0 value = 0x20
+[    4.801209]  sensor_read: addr=0xf1 value = 0x53
+[    4.806012] info: success sensor find : gc2053
+[    4.810607] misc sinfo_release
+[    4.902130] set sensor gpio as PA-low-10bit
+[    4.986432] gc2053 chip found @ 0x37 (i2c0)
+[    5.715473] codec_set_device: set device: MIC...
+[    5.955617] codec_set_device: set device: speaker...
+[    5.962820] SPEAKER CTL MODE3 !
+[   11.229384] RTL871X: rtw_set_802_11_connect(wlan0)  fw_state=0x00000008
+[   11.315860] RTL871X: start auth
+[   11.325064] RTL871X: auth success, start assoc
+[   11.337790] RTL871X: assoc success
+[   11.350498] RTL871X: recv eapol packet
+[   11.360166] RTL871X: send eapol packet
+[   11.381472] RTL871X: recv eapol packet
+[   11.387915] RTL871X: send eapol packet
+[   11.397338] RTL871X: set pairwise key camid:4, addr:80:2a:a8:41:3d:7b, kid:0, type:AES
+[   11.411707] RTL871X: set group key camid:5, addr:80:2a:a8:41:3d:7b, kid:1, type:AES
+
 ```
