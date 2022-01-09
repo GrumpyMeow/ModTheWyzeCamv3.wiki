@@ -15,3 +15,7 @@
 ![](https://github.com/GrumpyMeow/ModTheWyzeCamv3/blob/main/teardown/08%20pins.jpg)
 
 ![](https://github.com/GrumpyMeow/ModTheWyzeCamv3/blob/main/teardown/09%20soldering%20pins.jpg)
+
+The middle pin is the TX of the camera and should be connected to the RX pin of your 3.3volt serial->usb connector.
+
+Don't be like me and randomly connect the wires to pins. I've managed to damage my camera beyond repair :-(
